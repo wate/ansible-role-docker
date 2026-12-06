@@ -1,5 +1,19 @@
 ---
 ## -----------------
+## 導入前に削除する競合パッケージ
+## 公式の「Uninstall old versions」に合わせています
+## @see https://docs.docker.com/engine/install/debian/#uninstall-old-versions
+## -----------------
+docker_conflicting_packages:
+  - docker.io
+  - docker-compose
+  - docker-doc
+  - docker-buildx
+  - podman-docker
+  - containerd
+  - runc
+
+## -----------------
 ## インストールするパッケージ
 ## -----------------
 docker_packages:
