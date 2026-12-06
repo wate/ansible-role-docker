@@ -3,7 +3,8 @@ role_name_check: 1
 dependency:
   name: galaxy
 driver:
-  name: ${DRIVER_NAME:-vagrant}
+  ## デーモン系のためvagrantに固定する(環境変数で切り替えない)
+  name: vagrant
 platforms:
   - name: trixie
     groups:

@@ -22,7 +22,7 @@ tasks:
       - molecule test -s docker
       - task: notify
   ufw-docker:
-    desc: Run Molecule tests for ufw-docker scenario
+    desc: Run Molecule tests for ufw-docker scenario (vagrant)
     cmds:
       - molecule test -s ufw-docker
       - task: notify
