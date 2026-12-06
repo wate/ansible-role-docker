@@ -3,7 +3,7 @@ role_name_check: 1
 dependency:
   name: galaxy
 driver:
-  name: ${DRIVER_NAME:-vagrant}
+  name: vagrant
 platforms:
   - name: trixie
     groups:
@@ -46,24 +46,24 @@ provisioner:
   config_options:
     defaults:
       hash_behaviour: merge
-      result_format: yaml
+      callback_result_format: yaml
+    ssh_connection:
+      pipelining: true
   playbooks:
     converge: ${MOLECULE_PLAYBOOK:-converge.yml}
 # verifier:
 #   name: ansible
 # scenario:
+#   ## cleanupとside_effectはドライバにプレイブックが無いため実行しません
 #   test_sequence:
 #     - dependency
-#     - cleanup
 #     - destroy
 #     - syntax
 #     - create
 #     - prepare
 #     - converge
 #     - idempotence
-#     - side_effect
 #     - verify
-#     - cleanup
 #     - destroy
 #   create_sequence:
 #     - dependency
@@ -71,7 +71,6 @@ provisioner:
 #     - prepare
 #   check_sequence:
 #     - dependency
-#     - cleanup
 #     - destroy
 #     - create
 #     - prepare
@@ -85,5 +84,4 @@ provisioner:
 #     - converge
 #   destroy_sequence:
 #     - dependency
-#     - cleanup
 #     - destroy

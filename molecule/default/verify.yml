@@ -25,6 +25,13 @@
           - ansible_facts.packages['containerd.io'] is defined
           - ansible_facts.packages['docker-buildx-plugin'] is defined
           - ansible_facts.packages['docker-compose-plugin'] is defined
+    ## 競合パッケージのテスト
+    - name: Assert conflicting packages are absent
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.packages['docker.io'] is not defined
+          - ansible_facts.packages['containerd'] is not defined
+          - ansible_facts.packages['runc'] is not defined
     ## グループのテスト
     - name: Assert docker group
       ansible.builtin.assert:

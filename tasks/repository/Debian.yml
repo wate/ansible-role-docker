@@ -1,11 +1,15 @@
 # code: language=ansible
 ---
+## @see https://docs.docker.com/engine/install/debian/#uninstall-old-versions
+- name: Remove conflicting packages
+  ansible.builtin.apt:
+    name: "{{ docker_conflicting_packages }}"
+    state: absent
 - name: Install repository dependency packages
   ansible.builtin.apt:
     name:
       - python3-apt
       - python3-debian
-      - apt-transport-https
       - ca-certificates
       - curl
       - gnupg
